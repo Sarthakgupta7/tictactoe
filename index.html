@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stone🗿 Paper📃 Scissor✂️ Game♥️</title>
+  <link rel="icon" type="image/x-icon" href="https://cdn-icons-png.flaticon.com/128/17910/17910540.png"> 
+  <style>
+    body {
+      text-align: center;
+      transition: background-color 0.5s, color 0.5s;
+    }
+    .dark-mode {
+      background-color: #000;
+      color: #3a75cd;
+    }
+    .light-mode {
+      background-color: #f5f5f5;
+      color: #333;
+    }
+    button {
+      color: aquamarine;
+      background-color: rgb(0, 0, 0);
+      border-radius: 10px;
+      padding: 10px;
+      margin: 10px;
+      font-size: 20px;
+      cursor: pointer;
+      box-shadow: 0px 0px 15px cyan;
+      transition: 0.3s ease;
+    }
+    #resetBtn {
+      background-color: red;
+      color: white;
+    }
+    #nameInput {
+      background-color: black;
+      color: cyan;
+      font-size: 23px;
+      border-radius: 5px;
+      border: 2px solid grey;
+    }
+    button:hover {
+      transform: scale(1.07) translateY(-5px); 
+      border: 3px solid rgb(255, 38, 0);
+    }
+    #toggleMode {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      padding: 5px 15px;
+      background-color: gray;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor:pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <button id="toggleMode" onclick="toggleTheme()">Change Theme</button>
+
+
+<h2 id="greeting"></h2><h2 id="greetings"></h3>
+<input type="text" id="nameInput" placeholder="     Enter your name">
+<br>
+<button id='sb' onclick="setPlayerName()">Submit Name</button>
+
+<h1>Stone🗿 Paper📃 Scissor✂️ Game♥️</h1>
+
+<button onclick="playGame('Stone')">Stone🗿</button>
+<button onclick="playGame('Paper')">Paper📃</button>
+<button onclick="playGame('Scissor')">Scissor✂️</button>
+
+<br><br>
+<button id="resetBtn" onclick="resetScore()">Reset Score</button>
+
+<h3 id="umove"></h3>
+<h3 id="cmove"></h3>
+<h3 id="res"></h3>
+<h3 id="score"></h3>
+
+<script>
+  // Retrieve score & name from localStorage or initialize them
+  let sstr = localStorage.getItem('Score');
+  let score = sstr ? JSON.parse(sstr) : { win: 0, loss: 0, tie: 0 };
+
+  let playerName = localStorage.getItem("playerName") || "Player";
+  document.querySelector("#greeting").innerText = `Welcome, ${playerName}! 🎮`;
+
+  function saveScore() {
+    localStorage.setItem('Score', JSON.stringify(score));
+  }
+
+  function displayscore() { 
+    return `Won: ${score.win}, Lost: ${score.loss}, Ties: ${score.tie}`;
+  }
+
+  function gcc() {
+    let rn = Math.random() * 3;
+    return rn <= 1 ? 'Stone' : rn <= 2 ? 'Paper' : 'Scissor';
+  }
+
+  function abcd(cc, uc) {
+    if (cc === uc) {
+      score.tie++;
+      return 'Match tied😟';
+    } else if ((cc === 'Stone' && uc === 'Paper') ||
+               (cc === 'Scissor' && uc === 'Stone') ||
+               (cc === 'Paper' && uc === 'Scissor')) {
+      score.win++;
+      return 'You win!🎉';
+    } else {
+      score.loss++;
+      return 'You lost!😩';
+    }
+  }
+
+  function res(uc, cc, r) {
+    document.querySelector("#umove").innerText = `You have chosen: ${uc}`;
+    document.querySelector("#cmove").innerText = `Computer choice: ${cc}`;
+    document.querySelector("#res").innerText = `Match result: ${r}`;
+    document.querySelector("#score").innerText = `Score: ${displayscore()}`;
+    saveScore();
+  }
+
+  function playGame(userChoice) {
+    let uc = userChoice;
+    let cc = gcc();
+    let r = abcd(cc, uc);
+    res(uc, cc, r);
+  }
+
+  function resetScore() {
+    score = { win: 0, loss: 0, tie: 0 }; // Reset only score
+    saveScore(); // Save the reset score to localStorage
+    document.querySelector("#score").innerText = `Score: ${displayscore()}`;
+    alert("Score has been reset!\n" + displayscore()); // Show updated score
+  }
+
+  function setPlayerName() {
+    let name = document.querySelector("#nameInput").value.trim();
+    if (!name) name = "Player";
+    localStorage.setItem("playerName", name);
+    document.querySelector("#greeting").innerText = `Welcome, ${name}! 🎮`;
+  }
+    let date = new Date();
+    let hours = date.getHours(); 
+    let heading = document.querySelector('#greetings');
+
+    if (hours > 5 && hours < 12) {
+      heading.innerText = 'Good Morning 🌞!Have a great game';
+    } else if (hours >= 12 && hours < 16) {
+      heading.innerText = 'Good Afternoon ☀️!Have a great game';
+    } 
+    else if (hours >= 16 && hours < 20) {
+      heading.innerText = 'Good Evening 🌆!Have a great game';
+    }else {
+      heading.innerText = 'Good Night 🌕!Have a great game';
+    }
+
+    const currentTheme = localStorage.getItem('theme') || 'dark';
+    document.body.classList.add(`${currentTheme}-mode`);
+  
+    function toggleTheme() {
+      document.body.classList.toggle('dark-mode');
+      document.body.classList.toggle('light-mode');
+      const newTheme = document.body.classList.contains('dark-mode') ? 'dark' : 'light';
+      localStorage.setItem('theme', newTheme);
+    }
+</script>
+</body>
+</html>
